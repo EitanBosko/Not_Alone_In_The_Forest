@@ -1,0 +1,29 @@
+animal,source_type,english_original,hebrew_translation
+01_wolf,direct,He died doing what he loved: checking to see if wolves are ticklish.,הוא מת כשהוא עושה את מה שהוא הכי אהב: לבדוק אם זאבים מדגדגים.
+01_wolf,direct,What do you call a wolf with stockholm syndrome? a dog.,איך קוראים לזאב עם תסמונת שטוקהולם? כלב.
+01_wolf,direct,My arc would have been filled with wolves. i would have made a terrible noah.,התיבה שלי הייתה מלאה רק בזאבים. הייתי יוצא נוח ממש גרוע.
+02_bear,direct,What do you call a gigantic polar bear? nothing you just run away!,"איך קוראים לדוב קוטב ענק? לא קוראים לו, פשוט בורחים!"
+02_bear,direct,What do you get when you cross a seal and a polar bear? a polar bear.,מה מקבלים כשמכליאים כלב ים ודוב קוטב? דוב קוטב.
+02_bear,direct,Basketball would be a lot more exciting if each team was allowed one bear.,כדורסל היה הרבה יותר מעניין אם לכל קבוצה היה מותר לשתף דוב אחד.
+03_panther,direct,Million dollar idea: dating website for leopards called connect the dots,"רעיון למיליון דולר: אפליקציית היכרויות לנמרים בשם ""חבר את הנקודות""."
+03_panther,fallback_99_forest_general,*tree falls in the forest* *tree pretends to start jogging so it doesn't look like an idiot*,"כשעץ נופל ביער ואף אחד לא רואה, הוא ישר מתחיל לעשות ג'וגינג כדי לא להיראות מובך."
+04_hyena,direct,I've just bought myself a hyena. finally my jokes will be appreciated.,קניתי לעצמי צבוע. סוף סוף מישהו יעריך את הבדיחות שלי.
+04_hyena,direct,I got a pet hyena because someone has to laugh at my tweets...,"אימצתי צבוע כחיית מחמד, כי מישהו חייב לצחוק מהציוצים שלי."
+04_hyena,fallback_99_forest_general,"Wanna go camping? no thanks, i have a house.","רוצה לצאת לקמפינג? לא תודה, כבר יש לי בית."
+05_lion,direct,My grandpa has a heart of a lion and a lifetime ban from the zoo.,לסבא שלי יש לב של אריה... ואיסור כניסה לכל החיים מגן החיות.
+05_lion,direct,Fighting a lion is on my bucket list but i should probably make it the last thing.,"להילחם באריה זה ברשימת המשאלות שלי, אבל כנראה שכדאי לשמור את זה לסוף."
+05_lion,fallback_99_forest_general,"If a tree falls in the forest and no one hears it, a hipster will buy the soundtrack.","אם עץ נופל ביער ואף אחד לא שומע, היפסטר יקנה את הפסקול."
+06_snake,direct,What should you do if you find a snake in your bed?  sleep in the wardrobe.,מה עושים אם מוצאים נחש במיטה? ישנים בארון.
+06_snake,direct,A snake walks into a bar and the bartender asks how did you do that?,"נחש נכנס בהליכה לבר, והברמן שואל אותו: רגע, איך בדיוק עשית את זה?"
+06_snake,direct,*holding a rattlesnake in each hand* these are the angriest maracas i've ever played,דמיין להחזיק עכסן בכל יד ולהגיד: אלה המרקאס הכי עצבניים שניגנתי עליהם.
+07_bees,direct,Humming bees q: why do bees hum? a: they don't know the words.,למה דבורים מזמזמות? כי הן לא זוכרות את המילים.
+07_bees,direct,Why do bees buzz ? because they can't whistle !,למה דבורים מזמזמות? כי הן לא יודעות לשרוק.
+07_bees,fallback_99_forest_general,"Live, laugh, love, dress up like a clown and wander around the woods at night","חיה, צחק, אהוב... ואז תתחפש לליצן ותשוטט ביער בלילה."
+08_scorpion,direct,Me: i'm a scorpion. date: you mean scorpio? me: (clicking my claws together) no i very do not.,"אני אומר בדייט: אני עקרב. היא עונה: אה, מזל עקרב? אני: *מקיש בצבתות* ממש לא."
+08_scorpion,fallback_99_forest_general,If a tree falls in the forest does it make a sound? no. the universe uses lossy compression.,"אם עץ נופל ביער הוא משמיע קול? לא, היקום פשוט משתמש בדחיסת נתונים."
+09_crocodile,direct,Stuff that alligator in that dolphin - god creating sharks,"""תדחפו את התנין הזה לתוך הדולפין"" – אלוהים כשהוא ברא את הכרישים."
+09_crocodile,direct,What's green and bad for your eyes? an alligator.,מה ירוק ולא בריא לעיניים? תנין.
+09_crocodile,direct,Why should you never play poker with a crocodile? you will lose every hand.,למה אסור לשחק פוקר עם תנין? כי תפסיד בכל יד.
+10_vulture_eagle,direct,"I've been jogging for 6 minutes & there are, literally, 9 vultures circling above me.","אני רץ בקושי שש דקות, וכבר יש תשעה נשרים שחגים מעליי."
+10_vulture_eagle,direct,Why did the vulture cross the road? to eat the dead chicken on the other side.,למה הנשר חצה את הכביש? כדי לאכול את התרנגולת מהצד השני.
+10_vulture_eagle,direct,"Eagles may soar, but weasels don't get sucked into jet engines. ...","נשרים אולי דואים גבוה, אבל סמורים אף פעם לא נשאבים למנוע סילון."
