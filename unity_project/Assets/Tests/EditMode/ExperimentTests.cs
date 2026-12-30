@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using NotAlone.Editor;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -75,6 +76,56 @@ namespace NotAlone.Tests
                 Assert.AreEqual(0f, AnimalDistance.ToSurface(new Vector3(1.3f, 1.6f, 3.5f), colliders), 0.001f);
             }
             finally { UnityEngine.Object.DestroyImmediate(cube); }
+        }
+
+        static AnimalDefinition[] Animals =>
+            AssetDatabase.LoadAssetAtPath<ExperimentConfig>("Assets/Settings/ExperimentConfig.asset").animals.ToArray();
+
+        [Test]
+        public void AnimalPrefabs_FollowTheRules()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<ExperimentConfig>("Assets/Settings/ExperimentConfig.asset");
+            Assert.AreEqual(10, Animals.Select(a => a.prefab).Distinct().Count(), "a separate prefab for each animal");
+            var problems = Animals.SelectMany(a => AnimalPrefabCheck.Problems(a, config).Select(p => a.id + ": " + p));
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
+        [TestCase("nothing", null)]
+        [TestCase("collider", "no Collider")]
+        [TestCase("disabled", "disabled Collider")]
+        [TestCase("float", "floats")]
+        [TestCase("sink", "below the floor")]
+        [TestCase("forward", "blocks the path")]
+        [TestCase("size", "real size")]
+        [TestCase("mismatch", "does not match")]
+        [TestCase("rotation", "rotation 0")]
+        public void AnimalCheck_FindsTheProblem(string broken, string expected)
+        {
+            var root = new GameObject("Animal");
+            var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            try
+            {
+                body.transform.SetParent(root.transform, false);
+                body.transform.localScale = Vector3.one * 0.6f;
+                body.transform.localPosition = new Vector3(0f, 0.3f, 0f);
+                var box = body.GetComponent<BoxCollider>();
+                switch (broken)
+                {
+                    case "collider": UnityEngine.Object.DestroyImmediate(box); break;
+                    case "disabled": box.enabled = false; break;
+                    case "float": body.transform.localPosition += Vector3.up * 0.2f; break;
+                    case "sink": body.transform.localPosition += Vector3.down * 0.2f; break;
+                    case "forward": body.transform.localPosition += Vector3.forward * 0.2f; break;
+                    case "size": body.transform.localScale = Vector3.one * 60f; break;
+                    case "mismatch": box.size = Vector3.one * 0.3f; break;
+                    case "rotation": root.transform.localRotation = Quaternion.Euler(0f, 90f, 0f); break;
+                }
+                string all = string.Join("\n", AnimalPrefabCheck.Problems(root, false, 0.3f));
+                if (expected == null) Assert.IsEmpty(all);
+                else StringAssert.Contains(expected, all);
+                if (broken == "float") Assert.IsEmpty(AnimalPrefabCheck.Problems(root, true, 0.3f), "allowed when it flies");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
         }
 
         [Test]

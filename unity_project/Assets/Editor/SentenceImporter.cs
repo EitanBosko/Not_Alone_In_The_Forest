@@ -37,7 +37,8 @@ namespace NotAlone.Editor
                 var animal = config.animals.Find(a => a.id == id);
                 if (animal == null)
                 {
-                    animal = new AnimalDefinition { id = id, prefab = defaultPrefab };
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{AnimalPrefabCheck.Folder}/{id}.prefab");
+                    animal = new AnimalDefinition { id = id, prefab = prefab != null ? prefab : defaultPrefab };
                     config.animals.Add(animal);
                 }
                 animal.humorous = Sentences(id, "H", humorous[id], animal.humorous);

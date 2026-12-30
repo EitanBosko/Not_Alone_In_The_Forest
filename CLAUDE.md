@@ -27,9 +27,10 @@ Background and methodology: `README.md`.
 - `stimuli_pipeline/`: Python filtering scripts and the Hebrew sentence CSVs.
 - `unity_project/`: the Unity project (Editor 6000.3.31f1).
   - `Assets/Scenes/`: `XR_SimulatorTest` (simulator check), `Experiment` (stage 2).
-  - `Assets/Prefabs/`: `ForestEnvironment`, `PathMarkers`, `Avatar`, `Animal_Dummy`. Change content inside
-    the prefab, not in the scene. Keep the pivot on the ground and forward as +Z, and keep a Collider on
-    every animal (used for the nearest-surface distance).
+  - `Assets/Prefabs/`: `ForestEnvironment`, `PathMarkers`, `Avatar`. Change content inside the prefab, not in the
+    scene. Keep the pivot on the ground and forward as +Z.
+  - `Assets/Prefabs/Animals/`: one prefab per animal, named by its id (`01_wolf` to `10_vulture_eagle`). See Animal rules.
+    `Animal_Dummy` is only the placeholder for a new animal that has no prefab yet.
   - `Assets/Scripts/Experiment/`: session logic. `TrialManager` runs the flow; `TrialPlanner` (layout) and
     `PassMetrics` (measures) have no scene dependencies and are tested in `Assets/Tests/EditMode/`.
   - `Assets/Settings/ExperimentConfig.asset`: every experiment setting, animal and sentence.
@@ -39,6 +40,24 @@ Background and methodology: `README.md`.
   - `Assets/Settings/`: URP assets. Quest uses `Mobile_RPAsset`.
   - `Assets/XR/`, `Assets/XRI/`: OpenXR and XR Interaction Toolkit settings.
   - `Assets/Samples/`: package samples (the simulator). Do not edit.
+
+## Animal rules
+To replace an animal, edit only its prefab in `Assets/Prefabs/Animals/`. Do not rename or move it, and do not edit
+`ExperimentConfig` or the scene. Then run Tools > Not Alone > Check Animals. The same check runs in the tests and when
+Play starts.
+- Root: rotation 0, scale 1. Put the model inside it, and rotate, scale and move only the model.
+- Pivot: on the floor, under the front of the body. The lowest visible point is at Y=0 (5 cm tolerance). Only `07_bees` may
+  be above the floor (`flies` in the config).
+- Direction: the face looks along +Z. In the experiment +Z always points at the path.
+- Path: nothing may pass 0.3 m in front of the pivot (animal distance 1.3 m minus half of the 2 m path), including during
+  animation, which the check cannot see. A long body continues backwards (-Z). The forest walls are 1.2 m behind the pivot
+  for now, so long animals need the forest moved back.
+- Size: real size, 1 unit = 1 m. Approximate targets: wolf 0.8 m high; polar bear 1.3 m at the shoulder, 2.2 m long;
+  leopard 0.65 m high, 1.3 m long; hyena 0.8 m high; lion 1.1 m high, 1.8 m long without the tail; coiled snake 0.6 m wide;
+  bees about 0.5 m for the group; scorpion 0.15 m long; crocodile 3 m long, 0.5 m high; vulture 0.9 m high.
+- Collider: one to three Box, Sphere or Capsule Colliders that fit the body. Tails and wings may stay outside. No detailed
+  Mesh Collider, no disabled Collider, no Rigidbody.
+- No sound on the animal. Every animal must look the same in both conditions.
 
 ## XR setup
 - OpenXR is enabled for Android only. In the Editor, Play mode uses the XR Interaction Simulator,

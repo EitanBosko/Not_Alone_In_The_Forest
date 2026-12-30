@@ -2,6 +2,7 @@
     "name": "NotAlone.Tests",
     "references": [
         "NotAlone.Runtime",
+        "NotAlone.Editor",
         "Unity.TextMeshPro",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

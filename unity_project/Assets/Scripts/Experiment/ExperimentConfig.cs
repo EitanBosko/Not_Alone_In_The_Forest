@@ -22,7 +22,10 @@ namespace NotAlone
     {
         [Tooltip("The animal id from stimuli_pipeline, for example 01_wolf.")]
         public string id;
+        [Tooltip("Assets/Prefabs/Animals/<id>.prefab. To change the animal, edit that prefab and not this list.")]
         public GameObject prefab;
+        [Tooltip("Flying animals may be above the floor.")]
+        public bool flies;
         public List<Sentence> humorous = new List<Sentence>();
         public List<Sentence> neutral = new List<Sentence>();
         [Tooltip("Which humorous sentence is used (0 = first).")]
@@ -58,6 +61,8 @@ namespace NotAlone
         [Min(2f)] public float pathLength = 7f;
         [Tooltip("Distance of the animal from the path centre, metres.")]
         public float animalLateralDistance = 1.3f;
+        [Tooltip("Width of the visible path, metres. Animals must stay outside it.")]
+        [Min(0.5f)] public float pathWidth = 2f;
         [Tooltip("Animals stay at least this far from both path ends, metres.")]
         public float animalEndMargin = 2.5f;
 
