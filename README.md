@@ -83,6 +83,12 @@ Because English-only wordplay (puns) loses its humor in translation, an LLM was 
 
 </details>
 
+#### Step 3.5: Researcher Pre-Screening (Manual Curation)
+From the translated candidate pool (`selected_humor_hebrew.csv` and `selected_neutral_hebrew.csv`), the research team manually curated a balanced set of **15 humorous** and **15 neutral** sentences (`pretest_stimuli.csv`) prior to empirical pre-testing. Selection criteria were strictly methodological:
+* **Spoken-audio suitability:** Exclusion of items relying on visual formatting, stage directions, or dialogue cues that do not translate cleanly to spoken VR narration.
+* **Matched length:** Ensuring comparable Hebrew word count and spoken duration (~4–5 seconds per utterance) across both conditions to isolate humor from interaction length.
+* **Affective neutrality (Control group):** Exclusion of emotionally negative or distressing headlines from the neutral pool so that control utterances remain genuinely neutral rather than anxiety-inducing.
+
 ### Stage 4: Human Pre-Test Validation (Hebrew)
 * Candidate Hebrew sentences from `selected_humor_hebrew.csv` and `selected_neutral_hebrew.csv` are rated by independent Hebrew-speaking respondents (not participating in the VR experiment) on a 1–7 humor scale.
 * The top-rated humorous sentences and lowest-rated neutral sentences are selected for audio recording (same voice actor, normalized via Adobe Podcast Enhance) and integrated into Unity.

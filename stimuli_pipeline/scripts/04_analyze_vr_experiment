@@ -1,0 +1,110 @@
+import warnings
+from pathlib import Path
+import pandas as pd
+from scipy import stats
+
+warnings.filterwarnings("ignore", category=RuntimeWarning)
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "datasets"
+TELEMETRY_DIR = DATA_DIR / "vr_telemetry"          # Drop *_summary.csv files from Quest here
+QUESTIONNAIRE_CSV = DATA_DIR / "vr_questionnaire.csv"
+SUMMARY_OUT = DATA_DIR / "vr_participant_summary.csv"
+
+def main():
+    files = sorted(TELEMETRY_DIR.glob("*_summary.csv"))
+    if not files:
+        raise FileNotFoundError(f"No *_summary.csv files found in {TELEMETRY_DIR}")
+
+    raw = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+
+    # Exclude test-mode and interrupted trials
+    qc_mask = (raw["test_mode"] == 0) & (raw["status"] == "completed")
+    if (~qc_mask).any():
+        print(f"[QC] Dropped {int((~qc_mask).sum())} rows (test_mode=1 or status!=completed)")
+    df = raw[qc_mask].copy()
+
+    # Quality alerts
+    for flag, label in [("audio_placeholder", "placeholder audio"), ("tracking_lost", "tracking loss")]:
+        if (df[flag] == 1).any():
+            print(f"[WARN] {int((df[flag] == 1).sum())} trials flagged with {label}.")
+    if (df["calibrated"] == 0).any():
+        print(f"[WARN] {int((df['calibrated'] == 0).sum())} trials were uncalibrated.")
+
+    df["condition_norm"] = (
+        df["condition"].astype(str).str.strip().str.lower().replace({"humorous": "humor"})
+    )
+
+    # Aggregate 10 passes per participant
+    agg = df.groupby(["participant", "condition_norm", "seed"], as_index=False).agg(
+        n_trials=("trial", "count"),
+        min_surface_m=("min_distance_surface_m", "mean"),
+        min_center_m=("min_distance_center_m", "mean"),
+        mean_speed_mps=("mean_speed_mps", "mean"),
+        time_near_s=("time_within_radius_s", "mean"),
+        duration_s=("duration_s", "mean"),
+    )
+
+    metrics = [
+        ("min_surface_m", "Min Distance to Surface (m)"),
+        ("min_center_m", "Min Distance to Center (m)"),
+        ("mean_speed_mps", "Mean Speed (m/s)"),
+        ("time_near_s", "Time Within Radius (s)"),
+        ("duration_s", "Pass Duration (s)"),
+    ]
+
+    if QUESTIONNAIRE_CSV.exists():
+        q = pd.read_csv(QUESTIONNAIRE_CSV)
+        q["condition_norm"] = (
+            q["condition"].astype(str).str.strip().str.lower().replace({"humorous": "humor"})
+        )
+        q["delta_suds"] = q["post_suds"] - q["pre_suds"]
+        q["perceived_humor"] = q[["humor_1", "humor_2", "humor_3"]].mean(axis=1)
+        q["social_presence"] = q[["presence_1", "presence_2", "presence_3"]].mean(axis=1)
+        merged = pd.merge(
+            agg, q.drop(columns=["condition"]), on=["participant", "condition_norm"], how="left"
+        )
+        metrics += [
+            ("delta_suds", "Delta SUDS (Post - Pre)"),
+            ("perceived_humor", "Perceived Humor (1-7)"),
+            ("social_presence", "Social Presence (1-7)"),
+        ]
+    else:
+        print(f"[INFO] {QUESTIONNAIRE_CSV.name} not found — running telemetry-only stats.")
+        merged = agg
+
+    merged.to_csv(SUMMARY_OUT, index=False, encoding="utf-8-sig")
+    print(f"\nAnalyzed N = {len(merged)} | Saved: {SUMMARY_OUT.name}\n")
+
+    print("=== Group Comparison: Welch's t-test (Humor vs. Neutral) ===")
+    for col, label in metrics:
+        g_h = merged[merged["condition_norm"] == "humor"][col].dropna()
+        g_n = merged[merged["condition_norm"] == "neutral"][col].dropna()
+        if len(g_h) < 2 or len(g_n) < 2:
+            print(f"{label}: Humor n={len(g_h)}, Neutral n={len(g_n)} (need >=2 per group)")
+            continue
+        t_val, p_val = stats.ttest_ind(g_h, g_n, equal_var=False)
+        print(
+            f"{label}:\n"
+            f"  Humor   (n={len(g_h)}): M={g_h.mean():.3f}, SD={g_h.std(ddof=1):.3f}\n"
+            f"  Neutral (n={len(g_n)}): M={g_n.mean():.3f}, SD={g_n.std(ddof=1):.3f}\n"
+            f"  Welch t = {t_val:.3f}, p = {p_val:.4f}"
+        )
+
+    # Matched-pairs test when identical seeds ran under both conditions
+    piv = merged.pivot_table(index="seed", columns="condition_norm", values="min_surface_m").dropna()
+    if len(piv) >= 2 and {"humor", "neutral"}.issubset(piv.columns):
+        t_p, p_p = stats.ttest_rel(piv["humor"], piv["neutral"])
+        diff = (piv["humor"] - piv["neutral"]).mean()
+        print(f"\n=== Matched Pairs by Seed (k={len(piv)}) on Min Surface Distance ===")
+        print(f"  Mean diff (Humor - Neutral) = {diff:.3f} m | Paired t = {t_p:.3f}, p = {p_p:.4f}")
+
+    # Pearson correlations with perceived humor
+    if "perceived_humor" in merged.columns and merged["perceived_humor"].notna().sum() >= 3:
+        print("\n=== Pearson Correlations with Perceived Humor ===")
+        for col, label in [("min_surface_m", "Min Surface Distance"), ("delta_suds", "Delta SUDS")]:
+            sub = merged[["perceived_humor", col]].dropna()
+            r_val, p_val = stats.pearsonr(sub["perceived_humor"], sub[col])
+            print(f"  vs. {label}: r = {r_val:.3f}, p = {p_val:.4f}")
+
+if __name__ == "__main__":
+    main()
