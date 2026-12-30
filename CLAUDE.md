@@ -27,6 +27,10 @@ Background and methodology: `README.md`.
 - `stimuli_pipeline/`: Python filtering scripts and the Hebrew sentence CSVs.
 - `unity_project/`: the Unity project (Editor 6000.3.31f1).
   - `Assets/Scenes/`: `XR_SimulatorTest` (simulator check), `Experiment` (stage 2).
+  - `Assets/Prefabs/`: `ForestEnvironment`, `PathMarkers`, `Avatar`, `Animal_Dummy`. Change content inside
+    the prefab, not in the scene. Keep the pivot on the ground and forward as +Z, and keep a Collider on
+    every animal (used for the nearest-surface distance).
+  - `Assets/Materials/`: placeholder materials.
   - `Assets/Settings/`: URP assets. Quest uses `Mobile_RPAsset`.
   - `Assets/XR/`, `Assets/XRI/`: OpenXR and XR Interaction Toolkit settings.
   - `Assets/Samples/`: package samples (the simulator). Do not edit.
@@ -38,6 +42,8 @@ Background and methodology: `README.md`.
   (`Assets/Scripts/XR/`). It sets 1.6 m only with the simulator in the Editor. On the headset the
   height comes from tracking, so never add a fixed camera height.
 - Android: IL2CPP, ARM64, Vulkan.
+- Keep SH Evaluation Mode on Per Pixel in `Mobile_RPAsset`. Auto caused green blocks and white dots in the
+  Editor on an Intel GPU.
 
 ## Rules
 - Never edit `.unity`, `.prefab`, `.asset` or `.meta` files as text. Use the Unity Editor through the
