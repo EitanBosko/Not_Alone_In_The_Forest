@@ -12,27 +12,51 @@ namespace NotAlone.Editor
     public static class SimulatedParticipant
     {
         static TrialManager manager;
+        static bool running;
+        static InputSettings.BackgroundBehavior savedBackground;
+        static InputSettings.EditorInputBehaviorInPlayMode savedEditorInput;
 
         [MenuItem("Tools/Not Alone/Auto-walk Current Session")]
         public static void Begin()
         {
             manager = Object.FindFirstObjectByType<TrialManager>();
-            EditorApplication.update -= Step;
-            if (EditorApplication.isPlaying && manager != null) EditorApplication.update += Step;
-            else Debug.LogWarning("Enter Play mode in the Experiment scene first.");
+            Stop();
+            if (!EditorApplication.isPlaying || manager == null)
+            {
+                Debug.LogWarning("Enter Play mode in the Experiment scene first.");
+                return;
+            }
+
+            // Without this Unity ignores the keys as soon as another window gets the focus
+            var settings = InputSystem.settings;
+            savedBackground = settings.backgroundBehavior;
+            savedEditorInput = settings.editorInputBehaviorInPlayMode;
+            settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            running = true;
+            EditorApplication.update += Step;
         }
 
         public static void End()
         {
-            EditorApplication.update -= Step;
             Press();
+            Stop();
+        }
+
+        static void Stop()
+        {
+            EditorApplication.update -= Step;
+            if (!running) return;
+            running = false;
+            InputSystem.settings.backgroundBehavior = savedBackground;
+            InputSystem.settings.editorInputBehaviorInPlayMode = savedEditorInput;
         }
 
         static void Step()
         {
             if (!EditorApplication.isPlaying || manager == null)
             {
-                EditorApplication.update -= Step;
+                Stop();
                 return;
             }
             if (manager.CurrentPhase == TrialManager.Phase.Finished)

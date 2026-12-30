@@ -51,11 +51,14 @@ Background and methodology: `README.md`.
   Editor on an Intel GPU.
 
 ## Session flow
-- Start screen (codes A/B only) > dark, operator confirms > greeting > dark > passes, with a turn in the dark between them.
-- When the operator confirms, the path is aligned to the participant's position and facing direction.
+- Start screen (calibration, codes A/B only) > dark, operator confirms > greeting > dark > passes.
+- Each pass: turn in the dark > sentence in the dark > screen opens > walk. The screen starts to open `sentenceWindow`
+  seconds after the sentence starts, in every pass and both conditions. The window must be longer than every recording.
+- Calibration: the operator touches the start and end marks with a controller and pulls the trigger. It is required on
+  the headset, lasts until the app closes or the headset is recentred, and can be skipped only in the simulator.
 - Controller: trigger = select, A/X = confirm, hold B/Y 1.5 s = stop. In the Editor: mouse, Enter, Escape.
 - Seed = base seed + order number. Side is left/right as the participant sees it.
-- Time 0 is when the screen is fully open. Nothing is measured in the dark or while turning.
+- Time 0 is when the screen is fully open, so sentence times in the CSV are negative. Nothing is measured in the dark or while turning.
 - Data: `ExperimentData/` in `Application.persistentDataPath`. Files are never overwritten.
 - Test mode (animal names) must be off with real participants.
 - Test a full session: start one in Play mode, then Tools > Not Alone > Auto-walk Current Session.
@@ -74,3 +77,4 @@ Background and methodology: `README.md`.
 1. Setup: CLAUDE.md, OpenXR, XR Interaction Toolkit, simulator.
 2. Placeholder scene `Assets/Scenes/Experiment.unity` and prefabs.
 3. Logic: ExperimentConfig, TrialManager, AvatarController, TelemetryLogger.
+4. Sentence in the dark, controller calibration, first Quest test build (`unity_project/Builds/`, not in Git).

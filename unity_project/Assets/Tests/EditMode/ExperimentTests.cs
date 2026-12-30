@@ -12,6 +12,22 @@ namespace NotAlone.Tests
     {
         static List<PlannedAnimal> Plan(int seed) => TrialPlanner.Build(seed, 10, 1, 10, 7f, 2.5f);
 
+        // A build once emptied this font, and the letters it added back were placed on top of each other
+        [Test]
+        public void HebrewFont_IsPermanent_AndHasEveryCharacter()
+        {
+            var font = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/Fonts/Hebrew SDF.asset");
+            Assert.AreEqual(TMPro.AtlasPopulationMode.Static, font.atlasPopulationMode);
+            Assert.IsFalse(new SerializedObject(font).FindProperty("m_ClearDynamicDataOnBuild").boolValue);
+            Assert.AreEqual(0, font.fontFeatureTable.glyphPairAdjustmentRecords.Count, "no letter pair spacing");
+
+            var needed = Enumerable.Range(0x5D0, 27).Concat(Enumerable.Range(32, 95)).Select(i => (char)i).ToHashSet();
+            foreach (var file in Directory.GetFiles("Assets/Scripts/Experiment", "*.cs"))
+                needed.UnionWith(File.ReadAllText(file).Where(c => c > 127 && c != '\uFEFF'));
+            var missing = needed.Where(c => !font.HasCharacter(c)).ToArray();
+            Assert.IsEmpty(missing, "missing: " + new string(missing));
+        }
+
         [Test]
         public void Layout_FollowsTheRules_ForManySeeds()
         {
@@ -118,6 +134,62 @@ namespace NotAlone.Tests
                 Assert.AreEqual(lines[0].Split(',').Length, lines[1].Split(',').Length, "columns match the header");
             }
             finally { Directory.Delete(folder, true); }
+        }
+
+        [Test]
+        public void Calibration_AlignsMarksToThePath_AndChecksTheRoom()
+        {
+            var origin = new GameObject("Origin").transform;
+            var space = new GameObject("Offset").transform;
+            try
+            {
+                space.SetParent(origin, false);
+                space.localPosition = new Vector3(0f, 1.6f, 0f);
+                origin.SetPositionAndRotation(new Vector3(3f, 0f, -2f), Quaternion.Euler(0f, 70f, 0f));
+                var start = new Vector3(1f, 0.1f, 2f);
+                var end = start + Quaternion.Euler(0f, -130f, 0f) * new Vector3(0f, 0.3f, 7.2f);
+                var calibration = new PathCalibration(start, end);
+
+                // Applying it twice must not change the result
+                for (int i = 0; i < 2; i++)
+                {
+                    calibration.Apply(origin, space);
+                    var s = space.TransformPoint(start);
+                    var e = space.TransformPoint(end);
+                    Assert.AreEqual(0f, s.x, 0.001f);
+                    Assert.AreEqual(0f, s.z, 0.001f);
+                    Assert.AreEqual(0f, e.x, 0.001f);
+                    Assert.AreEqual(7.2f, e.z, 0.001f);
+                    Assert.AreEqual(1.7f, s.y, 0.001f, "height unchanged");
+                }
+                Assert.AreEqual(7.2f, calibration.Distance, 0.001f);
+                Assert.IsTrue(calibration.HasRoomFor(7f));
+                Assert.IsFalse(calibration.HasRoomFor(7.5f));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(origin.gameObject); }
+        }
+
+        [Test]
+        public void Config_WarnsAboutRecordingsLongerThanTheWindow()
+        {
+            var config = ScriptableObject.CreateInstance<ExperimentConfig>();
+            var animal = new AnimalDefinition { id = "x" };
+            animal.humorous.Add(new Sentence { id = "x_H1", clip = AudioClip.Create("long", 44100 * 7, 1, 44100, false) });
+            animal.neutral.Add(new Sentence { id = "x_N1", clip = AudioClip.Create("short", 44100 * 4, 1, 44100, false) });
+            config.animals.Add(animal);
+            config.sentenceWindow = 6f;
+            CollectionAssert.AreEqual(new[] { "x_H1" }, config.SentencesLongerThanWindow());
+            config.sentenceWindow = 8f;
+            CollectionAssert.IsEmpty(config.SentencesLongerThanWindow());
+            UnityEngine.Object.DestroyImmediate(config);
+        }
+
+        [Test]
+        public void Config_TestModeIsOff_AndTheWindowFitsTheSentences()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<ExperimentConfig>("Assets/Settings/ExperimentConfig.asset");
+            Assert.IsFalse(config.testMode);
+            CollectionAssert.IsEmpty(config.SentencesLongerThanWindow());
         }
 
         [Test]

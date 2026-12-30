@@ -14,6 +14,8 @@ namespace NotAlone
         /// <summary>"A", "B", "AB" or "BA".</summary>
         public string codes;
         public bool testMode;
+        /// <summary>Distance between the calibrated marks; NaN when calibration was skipped in the simulator.</summary>
+        public float calibratedDistance = float.NaN;
     }
 
     /// <summary>One CSV row: one animal in one pass.</summary>
@@ -29,6 +31,7 @@ namespace NotAlone
         public float minCenter, minSurface, timeAtMin;
         public float meanSpeed, walked, timeNear, nearRadius, duration;
         public string sentence;
+        // Relative to the moment the screen is fully open, so sentences played in the dark have negative times
         public float audioStart = float.NaN, audioEnd = float.NaN;
         public bool audioCompleted, audioPlaceholder;
         public bool interrupted;
@@ -47,7 +50,7 @@ namespace NotAlone
             "participant,condition_code,condition,block,order_number,seed,trial,direction,animal,side,animal_x,animal_z," +
             "min_distance_center_m,min_distance_surface_m,time_at_min_distance_s,mean_speed_mps,walked_distance_m," +
             "time_within_radius_s,radius_m,duration_s,sentence_id,audio_start_s,audio_end_s,audio_completed,audio_placeholder," +
-            "status,interrupt_reason,tracking_lost,tracking_lost_s,test_mode,started_at";
+            "status,interrupt_reason,tracking_lost,tracking_lost_s,calibrated,calibrated_distance_m,test_mode,started_at";
         const string SamplesHeader = "participant,condition_code,block,trial,time_s,head_x,head_y,head_z,head_yaw_deg,tracked";
 
         // The byte order mark lets Excel recognise UTF-8
@@ -139,7 +142,8 @@ namespace NotAlone
             I(r.trial), r.forward ? "forward" : "backward", r.animal, r.side.ToString().ToLowerInvariant(), F(r.animalX), F(r.animalZ),
             F(r.minCenter), F(r.minSurface), F(r.timeAtMin), F(r.meanSpeed), F(r.walked),
             F(r.timeNear), F(r.nearRadius), F(r.duration), r.sentence, F(r.audioStart), F(r.audioEnd), B(r.audioCompleted), B(r.audioPlaceholder),
-            r.interrupted ? "interrupted" : "completed", r.interruptReason, B(r.trackingLost > 0f), F(r.trackingLost), B(session.testMode),
+            r.interrupted ? "interrupted" : "completed", r.interruptReason, B(r.trackingLost > 0f), F(r.trackingLost),
+            B(!float.IsNaN(session.calibratedDistance)), F(session.calibratedDistance), B(session.testMode),
             r.startedAt.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture));
 
         static string I(int value) => value.ToString(CultureInfo.InvariantCulture);

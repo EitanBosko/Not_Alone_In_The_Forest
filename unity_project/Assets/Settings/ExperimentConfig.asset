@@ -24,6 +24,7 @@ MonoBehaviour:
   animalEndMargin: 2.5
   endMargin: 0.3
   startZone: 1
+  startSideTolerance: 0.5
   facingTolerance: 40
   readyHoldTime: 0.7
   fadeDuration: 0.5
@@ -35,8 +36,8 @@ MonoBehaviour:
       \u05D0\u05D5\u05EA\u05DA \u05D4\u05D9\u05D5\u05DD \u05D1\u05D9\u05E2\u05E8.
       \u05D1\u05D5\u05D0\u05D5 \u05E0\u05E6\u05D0 \u05DC\u05D3\u05E8\u05DA."
     clip: {fileID: 0}
-  sentenceDelay: 0.5
-  sentenceInterval: 6
+  greetingDelay: 0.5
+  sentenceWindow: 6
   placeholderClipLength: 5
   nearRadius: 2
   samplesPerSecond: 20

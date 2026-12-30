@@ -49,6 +49,9 @@ namespace NotAlone.Editor
             AssetDatabase.SaveAssetIfDirty(config);
             int missing = config.animals.Sum(a => a.humorous.Concat(a.neutral).Count(s => s.clip == null));
             Debug.Log($"Imported {config.animals.Count} animals. Sentences without a recording: {missing}.");
+            foreach (var s in config.animals.SelectMany(a => a.humorous.Concat(a.neutral)))
+                if (s.clip != null && s.clip.length >= config.sentenceWindow)
+                    Debug.LogWarning($"{s.id} is {s.clip.length:0.0} s long, but the screen opens after {config.sentenceWindow:0.0} s.", s.clip);
         }
 
         static List<Sentence> Sentences(string animal, string letter, List<string> texts, List<Sentence> existing)

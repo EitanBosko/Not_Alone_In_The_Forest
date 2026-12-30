@@ -66,6 +66,8 @@ namespace NotAlone
         public float endMargin = 0.3f;
         [Tooltip("The next pass starts only when the participant is this close to the start line, metres.")]
         public float startZone = 1f;
+        [Tooltip("Before the greeting, the participant must stand this close to the middle of the path, metres.")]
+        public float startSideTolerance = 0.5f;
         [Tooltip("...and faces the walking direction within this angle, degrees...")]
         public float facingTolerance = 40f;
         [Tooltip("...for this long, seconds.")]
@@ -80,10 +82,10 @@ namespace NotAlone
         public Sentence greeting = new Sentence { id = "greeting" };
 
         [Header("Audio timing (identical in both conditions)")]
-        [Tooltip("Seconds between the screen being fully open and the start of the sentence.")]
-        public float sentenceDelay = 0.5f;
-        [Tooltip("Used only with more than one animal per pass: seconds between sentence starts.")]
-        public float sentenceInterval = 6f;
+        [Tooltip("Seconds between the greeting becoming visible and the avatar starting to speak.")]
+        public float greetingDelay = 0.5f;
+        [Tooltip("The sentence plays in the dark. The screen starts to open this many seconds after the sentence starts, in every pass. Must be longer than the longest recording.")]
+        [Min(0.5f)] public float sentenceWindow = 6f;
         [Tooltip("Length of the tone played while a recording is missing, seconds.")]
         public float placeholderClipLength = 5f;
 
@@ -110,6 +112,19 @@ namespace NotAlone
         /// The seed depends only on the order number and the block, never on the condition or participant.
         /// </summary>
         public int SeedFor(int order, int block) => baseSeed + order + block * 100000;
+
+        /// <summary>Ids of the sentences in use that are too long to finish before the screen opens.</summary>
+        public List<string> SentencesLongerThanWindow()
+        {
+            var tooLong = new List<string>();
+            foreach (var animal in animals)
+                foreach (var sentence in new[] { animal.SentenceFor(Condition.Humorous), animal.SentenceFor(Condition.Neutral) })
+                {
+                    float length = sentence.clip != null ? sentence.clip.length : placeholderClipLength;
+                    if (length >= sentenceWindow) tooLong.Add(sentence.id);
+                }
+            return tooLong;
+        }
 
         public string Validate()
         {

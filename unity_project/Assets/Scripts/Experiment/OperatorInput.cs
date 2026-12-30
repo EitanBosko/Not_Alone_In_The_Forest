@@ -15,7 +15,7 @@ namespace NotAlone
 
         class Hand
         {
-            public InputAction pointerPosition, pointerRotation, position, rotation, trigger;
+            public InputAction pointerPosition, pointerRotation, position, rotation, trigger, tracked;
             public LineRenderer line;
         }
 
@@ -55,7 +55,7 @@ namespace NotAlone
             confirm.Dispose();
             stop.Dispose();
             foreach (var hand in hands)
-                foreach (var action in new[] { hand.pointerPosition, hand.pointerRotation, hand.position, hand.rotation, hand.trigger })
+                foreach (var action in new[] { hand.pointerPosition, hand.pointerRotation, hand.position, hand.rotation, hand.trigger, hand.tracked })
                     action.Dispose();
         }
 
@@ -86,9 +86,11 @@ namespace NotAlone
                 position = Value("devicePosition"),
                 rotation = Value("deviceRotation"),
                 trigger = new InputAction("Trigger", InputActionType.Button, device + "{TriggerButton}"),
+                tracked = new InputAction("Tracked", InputActionType.Button, device + "isTracked"),
                 line = line
             };
             hand.trigger.Enable();
+            hand.tracked.Enable();
             return hand;
         }
 
@@ -132,6 +134,19 @@ namespace NotAlone
                 hovered = target;
             }
             if (target != null && pressed) target.onClick.Invoke();
+        }
+
+        /// <summary>True when the trigger of a tracked controller was just pressed. Gives its position in tracking space.</summary>
+        public bool TryGetTouchedPoint(out Vector3 point)
+        {
+            foreach (var hand in hands)
+            {
+                if (!hand.trigger.WasPressedThisFrame() || !hand.tracked.IsPressed()) continue;
+                point = hand.position.ReadValue<Vector3>();
+                return true;
+            }
+            point = default;
+            return false;
         }
 
         public void HidePointers()
