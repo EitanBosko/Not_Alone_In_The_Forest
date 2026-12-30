@@ -20,3 +20,6 @@ stimuli_pipeline/datasets/dataset.csv
 .vscode/
 .DS_Store
 Thumbs.db
+
+# --- Participant data (never commit) ---
+ExperimentData/

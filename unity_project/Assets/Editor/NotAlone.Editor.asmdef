@@ -1,0 +1,13 @@
+{
+    "name": "NotAlone.Editor",
+    "references": [
+        "NotAlone.Runtime",
+        "Unity.InputSystem",
+        "Unity.XR.CoreUtils",
+        "Unity.XR.Interaction.Toolkit"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

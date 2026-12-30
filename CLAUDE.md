@@ -30,6 +30,11 @@ Background and methodology: `README.md`.
   - `Assets/Prefabs/`: `ForestEnvironment`, `PathMarkers`, `Avatar`, `Animal_Dummy`. Change content inside
     the prefab, not in the scene. Keep the pivot on the ground and forward as +Z, and keep a Collider on
     every animal (used for the nearest-surface distance).
+  - `Assets/Scripts/Experiment/`: session logic. `TrialManager` runs the flow; `TrialPlanner` (layout) and
+    `PassMetrics` (measures) have no scene dependencies and are tested in `Assets/Tests/EditMode/`.
+  - `Assets/Settings/ExperimentConfig.asset`: every experiment setting, animal and sentence.
+  - `Assets/Audio/` (not created yet): recordings named by sentence id, for example `01_wolf_H1.wav`. Then run
+    Tools > Not Alone > Import Sentences and Audio.
   - `Assets/Materials/`: placeholder materials.
   - `Assets/Settings/`: URP assets. Quest uses `Mobile_RPAsset`.
   - `Assets/XR/`, `Assets/XRI/`: OpenXR and XR Interaction Toolkit settings.
@@ -44,6 +49,16 @@ Background and methodology: `README.md`.
 - Android: IL2CPP, ARM64, Vulkan.
 - Keep SH Evaluation Mode on Per Pixel in `Mobile_RPAsset`. Auto caused green blocks and white dots in the
   Editor on an Intel GPU.
+
+## Session flow
+- Start screen (codes A/B only) > dark, operator confirms > greeting > dark > passes, with a turn in the dark between them.
+- When the operator confirms, the path is aligned to the participant's position and facing direction.
+- Controller: trigger = select, A/X = confirm, hold B/Y 1.5 s = stop. In the Editor: mouse, Enter, Escape.
+- Seed = base seed + order number. Side is left/right as the participant sees it.
+- Time 0 is when the screen is fully open. Nothing is measured in the dark or while turning.
+- Data: `ExperimentData/` in `Application.persistentDataPath`. Files are never overwritten.
+- Test mode (animal names) must be off with real participants.
+- Test a full session: start one in Play mode, then Tools > Not Alone > Auto-walk Current Session.
 
 ## Rules
 - Never edit `.unity`, `.prefab`, `.asset` or `.meta` files as text. Use the Unity Editor through the
