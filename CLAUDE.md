@@ -54,6 +54,7 @@ Background and methodology: `README.md`.
 - Start screen (calibration, codes A/B only) > dark, operator confirms > greeting > dark > passes.
 - Each pass: turn in the dark > sentence in the dark > screen opens > walk. The screen starts to open `sentenceWindow`
   seconds after the sentence starts, in every pass and both conditions. The window must be longer than every recording.
+- Temporary decision: playing the sentence in the dark still has to be tested on the headset and agreed with the lecturer.
 - Calibration: the operator touches the start and end marks with a controller and pulls the trigger. It is required on
   the headset, lasts until the app closes or the headset is recentred, and can be skipped only in the simulator.
 - Controller: trigger = select, A/X = confirm, hold B/Y 1.5 s = stop. In the Editor: mouse, Enter, Escape.
