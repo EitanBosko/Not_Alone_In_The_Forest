@@ -1,0 +1,31 @@
+﻿id,animal,condition,source_type,english_original,hebrew_text,word_count,pretest_mean,used_in_vr,n_ratings,pretest_std
+H01,01_wolf,humor,direct,He died doing what he loved: checking to see if wolves are ticklish.,הוא מת כשהוא עושה את מה שהוא הכי אהב: לבדוק אם זאבים מדגדגים.,13,3.0,True,10,1.41
+H02,01_wolf,humor,direct,What do you call a wolf with stockholm syndrome? a dog.,איך קוראים לזאב עם תסמונת שטוקהולם? כלב.,7,2.7,False,10,1.16
+H03,02_bear,humor,direct,What do you call a gigantic polar bear? nothing you just run away!,"איך קוראים לדוב קוטב ענק? לא קוראים לו, פשוט בורחים!",10,2.8,True,10,0.79
+H04,02_bear,humor,direct,Basketball would be a lot more exciting if each team was allowed one bear.,כדורסל היה הרבה יותר מעניין אם לכל קבוצה היה מותר לשתף דוב אחד.,13,2.5,False,10,0.85
+H05,03_panther,humor,direct,Million dollar idea: dating website for leopards called connect the dots,"רעיון למיליון דולר: אפליקציית היכרויות לנמרים בשם ""חבר את הנקודות"".",10,2.5,False,10,0.85
+H06,03_panther,humor,fallback_99_forest_general,*tree falls in the forest* *tree pretends to start jogging so it doesn't look like an idiot*,"כשעץ נופל ביער ואף אחד לא רואה, הוא ישר מתחיל לעשות ג'וגינג כדי לא להיראות מובך.",16,2.78,True,9,1.48
+H07,04_hyena,humor,direct,I've just bought myself a hyena. finally my jokes will be appreciated.,קניתי לעצמי צבוע. סוף סוף מישהו יעריך את הבדיחות שלי.,10,3.8,True,10,1.23
+H08,04_hyena,humor,fallback_99_forest_general,"Wanna go camping? no thanks, i have a house.","רוצה לצאת לקמפינג? לא תודה, כבר יש לי בית.",9,3.2,True,10,1.03
+H09,05_lion,humor,direct,Fighting a lion is on my bucket list but i should probably make it the last thing.,"להילחם באריה זה ברשימת המשאלות שלי, אבל כנראה שכדאי לשמור את זה לסוף.",13,2.7,False,10,0.67
+H10,06_snake,humor,direct,What should you do if you find a snake in your bed?  sleep in the wardrobe.,מה עושים אם מוצאים נחש במיטה? ישנים בארון.,8,2.8,True,10,1.03
+H11,06_snake,humor,direct,A snake walks into a bar and the bartender asks how did you do that?,"נחש נכנס בהליכה לבר, והברמן שואל אותו: רגע, איך בדיוק עשית את זה?",13,3.4,True,10,1.35
+H12,07_bees,humor,direct,Why do bees buzz ? because they can't whistle !,למה דבורים מזמזמות? כי הן לא יודעות לשרוק.,8,3.2,True,10,1.03
+H13,08_scorpion,humor,direct,Me: i'm a scorpion. date: you mean scorpio? me: (clicking my claws together) no i very do not.,"אני אומר בדייט: אני עקרב. היא עונה: אה, מזל עקרב? אני: *מקיש בצבתות* ממש לא.",15,3.1,True,10,1.2
+H14,09_crocodile,humor,direct,What's green and bad for your eyes? an alligator.,מה ירוק ולא בריא לעיניים? תנין.,6,2.7,False,10,0.95
+H15,09_crocodile,humor,direct,Why should you never play poker with a crocodile? you will lose every hand.,למה אסור לשחק פוקר עם תנין? כי תפסיד בכל יד.,10,2.9,True,10,0.99
+H16,10_vulture_eagle,humor,direct,Why did the vulture cross the road? to eat the dead chicken on the other side.,למה הנשר חצה את הכביש? כדי לאכול את התרנגולת מהצד השני.,11,1.5,False,10,0.53
+H17,10_vulture_eagle,humor,direct,"Eagles may soar, but weasels don't get sucked into jet engines. ...","נשרים אולי דואים גבוה, אבל סמורים אף פעם לא נשאבים למנוע סילון.",12,1.8,False,10,0.79
+N01,01_wolf,neutral,direct,North america’s rarest wolf had a bad year,למין הזאבים הנדיר ביותר בצפון אמריקה הייתה השנה תקופה מאתגרת.,10,1.0,True,10,0.0
+N02,02_bear,neutral,direct,Walking with polar bears: the next great safari,טיולים רגליים לצפייה בדובי קוטב הופכים ליעד ספארי מבוקש בטבע.,10,1.0,True,10,0.0
+N03,03_panther,neutral,direct,Russia builds a tunnel to save endangered leopards and tigers,רוסיה בנתה מנהרה מיוחדת כדי להגן על נמרים וטיגריסים בסכנת הכחדה.,11,1.0,True,10,0.0
+N04,04_hyena,neutral,direct,Hyenas hunt in ethiopia when lent makes scavenging impossible,"באתיופיה, צבועים עוברים לציד פעיל בעונות שבהן אין להם מספיק שאריות מזון.",12,1.0,True,9,0.0
+N05,06_snake,neutral,direct,"Pythons have surprising homing ability, new snake navigation study finds (video)",מחקר ניווט חדש מצא שלנחשי פיתון יש יכולת מפתיעה למצוא את דרכם חזרה.,13,1.0,True,10,0.0
+N06,06_snake,neutral,direct,Amazing fossil find shows bug inside lizard inside snake,ממצא מאובן נדיר תיעד שרשרת מזון שלמה של חרק בתוך לטאה בתוך נחש.,13,1.0,True,10,0.0
+N07,07_bees,neutral,direct,Bees added to endangered species list for the first time,"לראשונה בהיסטוריה, מיני דבורים נוספו לרשימת בעלי החיים בסכנת הכחדה.",10,1.0,True,10,0.0
+N08,08_scorpion,neutral,fallback_99_forest_general,The hiking trip that helped me reconnect with exercise,טיולי הליכה בטבע עוזרים לאנשים רבים לחזור לשגרת פעילות גופנית.,10,1.0,True,10,0.0
+N09,09_crocodile,neutral,direct,"Alligators, crocodiles use sticks to lure prey, new research suggests",מחקר חדש מצביע על כך שתנינים ואליגטורים משתמשים במקלות כדי לפתות טרף.,12,1.0,True,10,0.0
+N10,09_crocodile,neutral,direct,Dinosaur brain structure modeled from birds & alligators in new study,חוקרים השתמשו בציפורים ובאליגטורים כדי לבנות מודל של מבנה מוח הדינוזאורים.,11,1.0,True,10,0.0
+N11,10_vulture_eagle,neutral,direct,Two queer vultures become parents after hatching abandoned egg,שני נשרים הפכו להורים לאחר שדגרו יחד על ביצה שננטשה.,10,1.0,False,10,0.0
+N12,99_forest_general,neutral,direct,Momentum remains high for forests' role in sustainable development and tackling climate change,ליערות יש תפקיד מרכזי בפיתוח בר-קיימא ובהתמודדות עם שינויי האקלים.,10,1.0,False,10,0.0
+N13,99_forest_general,neutral,direct,California to lock carbon on farms and forests,קליפורניה מקדמת תוכנית לקליטת פחמן באמצעות יערות ושטחים חקלאיים.,9,1.0,False,10,0.0
